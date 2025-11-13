@@ -1,0 +1,343 @@
+.App {
+  min-height: 100vh;
+  background-color: #fafafa;
+  display: flex;
+  flex-direction: column;
+}
+
+.App-header {
+  background-color: white;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e0e0e0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+}
+
+.App-logo {
+  height: 32px;
+  width: auto;
+}
+
+.App-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+}
+
+.header-option {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: color 0.3s ease, font-weight 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  padding: 8px 0;
+  position: relative;
+}
+
+.header-option:hover {
+  color: #4a4a4a;
+}
+
+.header-option.active {
+  color: #1a1a1a;
+  font-weight: 600;
+}
+
+/* Sliding underline animation */
+.header-right::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  background-color: #22c55e;
+  border-radius: 1px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0;
+  left: 0;
+}
+
+/* Position the underline under the active option */
+.header-right.home-active::after {
+  width: 40px; /* Approximate width of "Home" */
+  left: 2px;
+}
+
+.header-right.contact-active::after {
+  width: 160px; /* Wider width for "Contact Veterinarian" */
+  left: 69px; /* 40px (Home width) + 24px (gap) */
+}
+
+.App-body {
+  display: flex;
+  flex: 1;
+  height: calc(100vh - 80px);
+}
+
+.main-content {
+  flex: 1;
+  background-color: #f0f0f0;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.content-placeholder {
+  background-color: white;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.content-placeholder h2 {
+  margin: 0 0 16px 0;
+  color: #1a1a1a;
+}
+
+/* Contact Veterinarian Page Styles */
+.contact-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 24px;
+  background-color: white;
+  padding: 40px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+}
+
+.contact-header h2 {
+  margin: 0 0 12px 0;
+  color: #1a1a1a;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.contact-header p {
+  margin: 0;
+  color: #666;
+  font-size: 1rem;
+}
+
+.veterinary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.vet-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: 1px solid #e1e5e9;
+  border-radius: 12px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.vet-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: #d1d5db;
+}
+
+.vet-image {
+  height: 80px;
+  background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  border: 1px solid #e0e7ff;
+}
+
+.vet-placeholder {
+  font-size: 32px;
+  color: #667eea;
+  opacity: 0.8;
+}
+
+.vet-content {
+  padding: 0;
+}
+
+.vet-header {
+  margin-bottom: 12px;
+}
+
+.vet-header h3 {
+  margin: 0 0 8px 0;
+  color: #1a1a1a;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.vet-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stars {
+  font-size: 12px;
+}
+
+.rating-text {
+  color: #666;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.vet-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.vet-tag.trending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.vet-tag.responsive {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.vet-details {
+  margin-bottom: 16px;
+}
+
+.vet-details p {
+  margin: 0 0 6px 0;
+  color: #374151;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.vet-website a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.vet-website a:hover {
+  color: #5a67d8;
+  text-decoration: underline;
+}
+
+.vet-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: center;
+  width: 100%;
+}
+
+.action-btn.primary {
+  background-color: #667eea;
+  color: white;
+}
+
+.action-btn.primary:hover {
+  background-color: #5a67d8;
+  transform: translateY(-1px);
+}
+
+.phone-number {
+  background-color: #f0f4ff;
+  color: #667eea;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid #e0e7ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  font-family: monospace;
+}
+
+
+
+.content-placeholder p {
+  margin: 0;
+  color: #666;
+  font-size: 1rem;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
